@@ -39,7 +39,6 @@ export function TaskDetailPanel({
   isOpen,
   currentUser,
   onClose,
-  onSave,
   onStatusChange,
   onDelete,
   onApprove,

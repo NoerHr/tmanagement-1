@@ -19,7 +19,6 @@ export function TaskTable({
   brands,
   categories,
   onTaskClick,
-  onStatusChange,
 }: TaskTableProps) {
   const getUser = (id: string) => users.find(u => u.id === id)
   const getBrand = (id: string) => brands.find(b => b.id === id)

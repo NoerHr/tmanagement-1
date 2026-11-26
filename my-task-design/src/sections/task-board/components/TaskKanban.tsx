@@ -26,7 +26,6 @@ export function TaskKanban({
   brands,
   categories,
   onTaskClick,
-  onStatusChange,
 }: TaskKanbanProps) {
   const getUser = (id: string) => users.find(u => u.id === id)
   const getBrand = (id: string) => brands.find(b => b.id === id)

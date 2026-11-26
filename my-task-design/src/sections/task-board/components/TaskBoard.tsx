@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import type { TaskBoardProps, Task, TaskStatus, TaskFilters } from '@/../product/sections/task-board/types'
+import type { TaskBoardProps, TaskStatus, TaskFilters } from '@/../product/sections/task-board/types'
 import { TaskTable } from './TaskTable'
 import { TaskKanban } from './TaskKanban'
 import { TaskDetailPanel } from './TaskDetailPanel'
@@ -12,11 +12,9 @@ export function TaskBoard({
   users,
   brands,
   categories,
-  taskTemplates,
   currentUser,
   onCreateTask,
   onViewTask,
-  onEditTask,
   onDeleteTask,
   onStatusChange,
   onApproveTask,
@@ -24,7 +22,6 @@ export function TaskBoard({
   onToggleSubTask,
   onAddSubTask,
   onRemoveSubTask,
-  onEditSubTask,
   onViewChange,
   onFilterChange,
   onSearch,

@@ -1,11 +1,17 @@
 import data from '@/../product/sections/settings-and-administration/data.json'
+import type { SettingsProps } from '@/../product/sections/settings-and-administration/types'
 import { Settings } from './components/Settings'
+
+// data.json is untyped: its `role` string literals widen to `string`, so
+// narrow the seed data to the Settings' union types.
+const currentUser = data.currentUser as SettingsProps['currentUser']
+const users = data.users as SettingsProps['users']
 
 export default function SettingsViewPreview() {
   return (
     <Settings
-      currentUser={data.currentUser}
-      users={data.users}
+      currentUser={currentUser}
+      users={users}
       brands={data.brands}
       categories={data.categories}
       availableColors={data.availableColors}

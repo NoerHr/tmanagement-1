@@ -1,15 +1,22 @@
 import data from '@/../product/sections/task-board/data.json'
+import type { TaskBoardProps } from '@/../product/sections/task-board/types'
 import { TaskBoard } from './components/TaskBoard'
+
+// data.json is untyped: its string literals (status, role, color) widen to
+// `string`, so narrow the seed arrays to the TaskBoard's union types.
+const tasks = data.tasks as TaskBoardProps['tasks']
+const users = data.users as TaskBoardProps['users']
+const brands = data.brands as TaskBoardProps['brands']
 
 export default function TaskBoardPreview() {
   // Set current user as Superior to demonstrate approval flow
-  const currentUser = data.users.find(u => u.role === 'superior') || data.users[0]
+  const currentUser = users.find(u => u.role === 'superior') || users[0]
 
   return (
     <TaskBoard
-      tasks={data.tasks}
-      users={data.users}
-      brands={data.brands}
+      tasks={tasks}
+      users={users}
+      brands={brands}
       categories={data.categories}
       taskTemplates={data.taskTemplates}
       currentUser={currentUser}
